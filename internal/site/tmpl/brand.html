@@ -21,4 +21,6 @@
 <ul class="chips">
   {{range .Paints}}<li><a href="{{.URL}}" style="background:{{.Hex}};color:{{.Ink}}">{{.Name}}</a></li>{{end}}
 </ul>
+
+{{template "zenital" .}}
 {{end}}

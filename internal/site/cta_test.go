@@ -11,7 +11,7 @@ import (
 // rewrite of one of these pages quietly drops the call. The block disappearing
 // is the worse half: an undefined template is not a parse error, it surfaces as
 // an execute error six minutes into a build.
-func TestPaintChartAndFindCarryTheZenitalCTA(t *testing.T) {
+func TestEveryReadingPageCarriesTheZenitalCTA(t *testing.T) {
 	tp, err := template.ParseFS(tmplFS, "tmpl/layout.html")
 	if err != nil {
 		t.Fatal(err)
@@ -24,7 +24,10 @@ func TestPaintChartAndFindCarryTheZenitalCTA(t *testing.T) {
 		t.Error("the zenital block rendered without a link to zenital.art")
 	}
 
-	for _, name := range []string{"tmpl/paint.html", "tmpl/chart.html", "tmpl/find.html"} {
+	for _, name := range []string{
+		"tmpl/paint.html", "tmpl/chart.html", "tmpl/find.html",
+		"tmpl/guide.html", "tmpl/brand.html", "tmpl/home.html",
+	} {
 		body, err := tmplFS.ReadFile(name)
 		if err != nil {
 			t.Fatal(err)
