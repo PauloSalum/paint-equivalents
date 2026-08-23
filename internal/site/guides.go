@@ -3,6 +3,7 @@ package site
 import (
 	"fmt"
 	"sort"
+	"strings"
 
 	"tintaequivalente/internal/catalog"
 	"tintaequivalente/internal/color"
@@ -110,11 +111,19 @@ var guides = []guide{{
 	Heading:   "How the matching works",
 	Lede:      "Every page here ends in a number. This is the whole path that number takes, from a sampled colour value to the word printed beside it — and what gets dropped on the way.",
 	Published: "2026-08-22",
+}, {
+	Slug:      "same-colour-different-pot",
+	Title:     "Same colour, different pot: when one paint is sold in several ranges",
+	Desc:      "Why Citadel Air and Base, Vallejo Game Air and Game Color or Mr Color and Acrysion can share one colour value, and what still differs in the pot.",
+	Heading:   "Same colour, different pot",
+	Lede:      "A page on this site can name four ranges at once. The colour value is the same in all of them, and almost nothing else has to be.",
+	Published: "2026-08-23",
 }}
 
 const guideAuthor = "Paulo Salum"
 
-// rangeCount is one range label and how many of this site's colours carry it.
+// rangeCount is one range label — or, for multiLabel, one whole set of them —
+// and how many of this site's colours carry it.
 // It exists so the ranges guide can print sizes without any number being typed
 // into the prose: a figure written into an article is correct on the day it is
 // written and quietly wrong after the next dataset update, with nothing failing
@@ -407,6 +416,69 @@ func (g *Generator) answerBands() []bandCount {
 	return rows
 }
 
+const (
+	// Below this a combination is one or two pots wearing an unusual pair of
+	// labels, which says less about how a maker reuses a colour than the row
+	// costs to read.
+	multiGuideMinimum = 3
+	// Where the table stops summarising and starts listing. What follows it is
+	// a long tail of combinations holding a single colour each.
+	multiGuideRows = 12
+)
+
+// multiLabel groups the colours published here under more than one range label
+// by the exact set of labels they carry, largest group first, and also returns
+// how many such pages there are in total.
+//
+// It is counted rather than written for the reason the tables above are: which
+// lines a maker happens to reuse a colour across is a fact about the current
+// catalogue, and a combination typed into a sentence would survive the next
+// dataset unchanged and wrong.
+//
+// A page counts only once two of its labels survive rangeName. A few rows fold
+// into a page whose halves carried the same label — a duplicated row rather
+// than a colour sold twice — and a table of label sets has nothing to say about
+// those.
+func (g *Generator) multiLabel() ([]rangeCount, int) {
+	at := map[string]*rangeCount{}
+	pages := 0
+	for _, p := range g.paints {
+		ls := labelsOf(p, rangeName)
+		if len(ls) < 2 {
+			continue
+		}
+		pages++
+		set := strings.Join(ls, catalog.RangeSep)
+		key := p.Brand + "\x00" + set
+		r := at[key]
+		if r == nil {
+			r = &rangeCount{Brand: p.Brand, Name: set}
+			at[key] = r
+		}
+		r.N++
+	}
+	var rows []rangeCount
+	for _, r := range at {
+		if r.N >= multiGuideMinimum {
+			rows = append(rows, *r)
+		}
+	}
+	// Ties break on brand then labels so the page is identical between builds.
+	sort.Slice(rows, func(i, j int) bool {
+		if rows[i].N != rows[j].N {
+			return rows[i].N > rows[j].N
+		}
+		if rows[i].Brand != rows[j].Brand {
+			return rows[i].Brand < rows[j].Brand
+		}
+		return rows[i].Name < rows[j].Name
+	})
+	if len(rows) > multiGuideRows {
+		rows = rows[:multiGuideRows]
+	}
+	return rows, pages
+}
+
 // folded is how many catalogue rows this build merged into a page they share.
 // The guide that explains the merge prints it, for the reason the tables above
 // exist: the size of that fold is a fact about the current dataset, and a
@@ -476,6 +548,11 @@ func (g *Generator) guidePages() error {
 		Switch []pairCover
 		Bands  []bandCount
 		Folded int
+
+		// Labels is the table of range-label combinations and LabelPages the
+		// number of pages carrying one, which is the figure its guide leads on.
+		Labels     []rangeCount
+		LabelPages int
 	}
 	sizes := g.rangeSizes()
 	washes := g.labelSizes(isWash)
@@ -485,6 +562,7 @@ func (g *Generator) guidePages() error {
 	pairs := g.switchCoverage()
 	bands := g.answerBands()
 	folded := g.folded()
+	labels, labelPages := g.multiLabel()
 	// Each of these guides is built around its table and reads as an argument
 	// with its evidence removed without it. {{with}} over an empty slice is
 	// silence, so a dataset that stops carrying those labels — or a wiring
@@ -507,6 +585,9 @@ func (g *Generator) guidePages() error {
 	if len(bands) == 0 {
 		return fmt.Errorf("no paint has a match outside its own brand: the guide to the method would publish without its table")
 	}
+	if len(labels) == 0 {
+		return fmt.Errorf("no colour here is published under two range labels: the guide to those pages would publish without its table")
+	}
 	for _, gd := range guides {
 		path := "/guides/" + gd.Slug + "/"
 		article := fmt.Sprintf(
@@ -520,6 +601,7 @@ func (g *Generator) guidePages() error {
 			},
 			Guide: gd, Ranges: sizes, Washes: washes, Air: air, Metal: metal, Craft: craft,
 			Switch: pairs, Bands: bands, Folded: folded,
+			Labels: labels, LabelPages: labelPages,
 		})
 		if err != nil {
 			return err

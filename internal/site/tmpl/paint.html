@@ -20,6 +20,11 @@
      the chain because the three above are about the pot the reader is holding. */}}
 {{else if .CraftFirst}}<p class="warn">The closest colour to this paint is in a craft or fine-art range &mdash; a bottle sold for decorating and canvas work, not for models. The distance is right; the pot is a different kind of product. <a href="/guides/craft-paint-on-miniatures/">What a match to a craft bottle promises, and where it belongs on a model</a>.</p>{{end}}
 
+{{/* Outside the chain above rather than another branch of it: a page naming
+     several labels usually satisfies one of those tests as well, and as a
+     branch this link would be the one never shown. */}}
+{{if multi .Paint}}<p class="pairlink"><a href="/guides/same-colour-different-pot/">This colour is sold under more than one range label &mdash; what differs between those pots</a></p>{{end}}
+
 {{if .FAQ}}<section class="faq">{{range .FAQ}}
   <h2>{{.Q}}</h2>
   <p>{{.A}}</p>{{end}}

@@ -29,16 +29,18 @@ func TestEveryGuideRendersItsOwnBody(t *testing.T) {
 		var buf bytes.Buffer
 		data := struct {
 			common
-			Guide  guide
-			Ranges map[string][]rangeCount
-			Washes []rangeCount
-			Air    []rangeCount
-			Metal  []rangeCount
-			Craft  []rangeCount
-			Switch []pairCover
-			Bands  []bandCount
-			Folded int
-		}{common{Title: gd.Title, Path: "/guides/" + gd.Slug + "/"}, gd, nil, nil, nil, nil, nil, nil, nil, 0}
+			Guide      guide
+			Ranges     map[string][]rangeCount
+			Washes     []rangeCount
+			Air        []rangeCount
+			Metal      []rangeCount
+			Craft      []rangeCount
+			Switch     []pairCover
+			Bands      []bandCount
+			Folded     int
+			Labels     []rangeCount
+			LabelPages int
+		}{common{Title: gd.Title, Path: "/guides/" + gd.Slug + "/"}, gd, nil, nil, nil, nil, nil, nil, nil, 0, nil, 0}
 		if err := tp.ExecuteTemplate(&buf, "layout", data); err != nil {
 			t.Errorf("guide %q: %v", gd.Slug, err)
 			continue

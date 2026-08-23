@@ -1,0 +1,72 @@
+{{define "body"}}
+<p>Open <a href="/paint/citadel/balor-brown/">Citadel Balor Brown</a> and the line under the name reads <em>Citadel &middot; Air / Layer</em>. That is two products. One page, one colour value, one &Delta;E against everything else on this site &mdash; and two pots you could pick up in a shop, at two prices, for two different jobs. <strong>{{.LabelPages}}</strong> pages here name more than one range that way.</p>
+
+<p>Nothing on the page tells you which of them to buy. This does.</p>
+
+<h2>Why one page carries two labels</h2>
+
+<p>Makers sell the same colour in more than one line, and when the recorded values are identical this site publishes one page instead of two. That is a deliberate rule with its own reasons &mdash; two pages of one colour offer each other as an equivalent at &Delta;E 0.0, which answers nothing &mdash; and <a href="/guides/how-the-matching-works/">the guide to the method</a> covers the mechanics of it.</p>
+
+<p>What matters at the bench is the consequence. The header lists every label the colour ships under, and that is where the site's help ends. The number beside a colour is a number about a <em>colour</em>. Which pot that colour arrives in is a separate question, and the answer changes what you can do with it.</p>
+
+<h2>Which colours the makers sell more than once</h2>
+
+<p>Grouped by the exact set of labels the page ends up carrying, counted by the build that wrote the pages:</p>
+
+{{with .Labels}}
+<table class="scale">
+  <tr><th>Maker</th><th>Labels on one page</th><th>Colours</th></tr>
+  {{range .}}<tr><td>{{.Brand}}</td><td>{{.Name}}</td><td>{{.N}}</td></tr>{{end}}
+</table>
+{{end}}
+
+<p>Read down the middle column and the table is not really about duplication. It is a list of the ways a maker can sell you the same colour and mean something different by it.</p>
+
+<h2>Four things that differ behind one number</h2>
+
+<p><strong>Thinned for a different tool.</strong> Citadel's Air pots, Vallejo's Game Air, The Army Painter's Warpaints Air: the same colour, carried thinner, so it will pass an airbrush needle without being cut first. Brushed straight from the bottle an airbrush paint goes on streaky and translucent, and the brush pot loaded into an airbrush is the reason people take airbrushes apart. What Air means on a label is <a href="/guides/airbrush-ranges/">not always even that</a>, which is a guide of its own.</p>
+
+<p><strong>Built to a different body.</strong> Golden's Fluid, High Flow, Heavy Body and OPEN lines are the clearest case of it, because for a fine-art maker consistency <em>is</em> the product. Heavy Body holds a brush mark; High Flow behaves like ink and will run into every panel line you own; OPEN stays workable for far longer than an acrylic has any business staying workable. Same pigment, four tools. One colour value for all of them, describing none of it. Those ranges reach a lot of miniature painters as <a href="/guides/craft-paint-on-miniatures/">the nearest colour on a match list</a>, usually without the label being read.</p>
+
+<p><strong>Sold in a different container.</strong> Every row above with Spray in it is a page where one of the products is a can. A can is not a pot with a different lid: you cannot thin it, put it on a wet palette, shade with it, mix it into anything, or buy 12ml of it to try. It is an undercoat and a basecoat, applied at arm's length, and the fact that it holds the same colour as the pot beside it in the header is very nearly the least useful thing about it.</p>
+
+<p><strong>Mixed on a different chemistry.</strong> This is the one that costs money, and Mr. Hobby's pages are full of it. <a href="/paint/mr-hobby/black/">Black</a> carries four labels: Acrysion, Aqueous Hobby Color, Mr Color and Mr Color Spray. Mr Color is a lacquer. Aqueous Hobby Color and Acrysion are water-based acrylics. They share a name, a catalogue colour and nothing else that matters &mdash; different thinner, different brush cleaning, different smell, different ventilation, and different rules about what may safely go over what is already on the model. A colour distance cannot see any of that, and neither can the swatch at the top of the page.</p>
+
+<h2>One code, several products</h2>
+
+<p>Look at the end of the header line. <a href="/paint/mr-hobby/gold/">Mr. Hobby Gold</a> names four ranges and prints one catalogue code, <em>N9</em>. Mr. Hobby's own numbering separates the lines it merges here: N for Acrysion, H for Aqueous Hobby Color, C for Mr Color. So the code on that page identifies exactly one of the four products, and a search or an order placed with it gets you that one bottle.</p>
+
+<p>That is usually what you want &mdash; a specific thing to buy rather than a family &mdash; as long as you know it is what the code is doing. It is not the code for the page. It is the code for one of the pots the page is about.</p>
+
+<h2>Why the values match in the first place</h2>
+
+<p>Worth being straight about this, because it changes how much the table above proves. Two rows fold together here when the maker, the name and the recorded colour are all identical. That is evidence about how a catalogue was written down. It is not a measurement of two dried films.</p>
+
+<p>The values on this site are <a href="/guides/how-the-matching-works/">community-sampled approximations</a>. When a maker publishes one swatch for a colour name, whoever recorded it recorded it once, and it lands against every line that name appears in. So an identical value across four labels frequently means <em>the maker treats these as one colour</em> &mdash; a claim about intent &mdash; rather than <em>these two pots measure the same</em>. Pigment loads and binders differ; on a real model, a lacquer and an acrylic sharing a catalogue number will not always look like each other.</p>
+
+<p>The weakest corner of it is white. The widest label set in this catalogue is a white: <a href="/paint/vallejo/white/">Vallejo White</a> arrives under seven labels, one of them a surface primer and another a wash, all at #FFFFFF &mdash; and <a href="/paint/the-army-painter/matt-white/">The Army Painter Matt White</a> is #FFFFFF across four of its own. Pure white is the value a white gets recorded as when nobody put an instrument on it. Read a very wide label set on a white as a filing decision rather than a finding.</p>
+
+<h2>Where the value stops describing the pot at all</h2>
+
+<p>The same Mr. Hobby page pattern produces <a href="/paint/mr-hobby/clear/">Clear</a> and <a href="/paint/mr-hobby/flat-clear/">Flat Clear</a>, both recorded at #FFFFFF across four ranges. They are varnishes &mdash; one gloss, one matt &mdash; and they are transparent. There is no field in a colour value for "you can see through this", so a coat that adds no colour at all is filed as the whitest colour there is, and the match list underneath ranks it against opaque white paints as though the comparison meant something.</p>
+
+<p>Gold on that same set of labels is recorded as #DFB603, a flat yellow, because a flat-on reading is <a href="/guides/metallic-paints/">all a metallic ever gets</a>. Neither case is a fault in the merge. Both are the ordinary limit of <a href="/guides/what-a-hex-code-misses/">what six hex digits hold</a>, showing up more sharply on the pages where one value has been asked to stand for four products.</p>
+
+<h2>What the match lists do not tell you</h2>
+
+<p>Every match row on this site prints a range label, and on these paints it prints <em>the first one only</em>. A row offering Balor Brown says <em>Air</em>. The pot is also sold as a Layer, and the row does not mention it.</p>
+
+<p>That cuts both ways, and the second way is the expensive one. A row you passed over because it looked like an airbrush paint, or a spray, or a range you do not use, may well be on the shelf in the form you actually wanted. The paint's own page is the only place the whole set appears. On these {{.LabelPages}} pages, clicking the row before you buy is not thoroughness &mdash; it is the only way to see what is for sale.</p>
+
+<h2>Buying the right one</h2>
+
+<ol>
+  <li><strong>Decide the job before you read the label.</strong> Brush, airbrush, rattlecan, undercoat. The label set on the page is a menu, and it cannot choose for you.</li>
+  <li><strong>Read the whole set on the paint's page</strong>, not the single label on the match row that brought you there.</li>
+  <li><strong>Treat the code as one product.</strong> If a shop lists that code, that is the pot arriving &mdash; not whichever of the labels you had in mind.</li>
+  <li><strong>Where the labels cross a chemistry line</strong>, buy as though they were different paints that happen to share a colour, and think about what is already on the model before you put a lacquer over it.</li>
+  <li><strong>None of this changes the substitution rules.</strong> Naming the job, setting the tolerance and testing on a scrap works the same way here as anywhere else &mdash; <a href="/guides/substituting-a-paint/">the order to decide in</a> is unchanged.</li>
+</ol>
+
+<p>The short version: a page on this site answers <em>which colour</em>. When the header carries a slash, the question of <em>which pot</em> is still open, and the number cannot close it.</p>
+{{end}}

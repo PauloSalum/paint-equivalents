@@ -1173,7 +1173,17 @@ func sellable(r string) (string, bool) {
 // page data because every match row needs it and the rows are pointers into one
 // shared catalog: precomputing it would copy a string onto ten million rankings
 // to print a few hundred thousand of them.
-var tmplFuncs = template.FuncMap{"rangeOf": rangeOf, "isWash": isWash, "isAir": isAir, "isMetal": isMetal}
+var tmplFuncs = template.FuncMap{"rangeOf": rangeOf, "isWash": isWash, "isAir": isAir, "isMetal": isMetal, "multi": multi}
+
+// multi reports whether a paint is published under more than one range label.
+// It is the paint page's cue to say so: the header prints the whole set, but a
+// reader who has just been told the pot is an "Air / Layer" has been handed a
+// buying decision the colour value on the same line cannot see.
+//
+// It asks labelsOf rather than counting separators in the field, so that a
+// label the rest of the site discards — the leftovers rangeName rejects — does
+// not make a single product look like two.
+func multi(p catalog.Paint) bool { return len(labelsOf(p, rangeName)) > 1 }
 
 // rangeOf is the range label a match row shows for a suggested paint. Until
 // this existed the lists gave brand, name and code and nothing else, so a
