@@ -9,10 +9,10 @@ Start points: [conversion charts](https://paints.paulosalum.com/charts/) ·
 [find a paint from a hex code](https://paints.paulosalum.com/find/) ·
 [all 31 ranges](https://paints.paulosalum.com/brands/)
 
-9,292 miniature paints across 31 ranges, every one of them compared against
+9,305 miniature paints across 31 ranges, every one of them compared against
 every other by **CIEDE2000**, published as ~10,000 pre-rendered pages. No
 server, no database, no request-time work. The catalog file carries 9,693
-rows: 401 of them are one colour wearing a second range label, and those are
+rows: 388 of them are one colour wearing a second range label, and those are
 folded into a single page rather than published twice.
 
 ## Ranges covered
@@ -89,7 +89,7 @@ internal/site      templates, assets, all page rendering
 cmd/build          generator entry point
 ```
 
-`internal/match` compares 9,292 × 9,292 pairs. It keeps only a bounded top-N
+`internal/match` compares 9,305 × 9,305 pairs. It keeps only a bounded top-N
 per range as it goes and stores pointers rather than paint copies — the naive
 version allocates 87 million structs and exhausts a 32-bit heap.
 
@@ -118,6 +118,8 @@ else is left to Auto ads.
 
 The paint data is MIT, from
 [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints).
+The colour of 642 AK Interactive 3rd Gen and Vallejo paints is sampled from
+the manufacturer's own product image instead.
 Ranges whose upstream source withheld redistribution are excluded by
 `catalog.Publishable`, and a test fails the build if that filter is loosened.
 See [LICENSE-DATA.md](LICENSE-DATA.md).

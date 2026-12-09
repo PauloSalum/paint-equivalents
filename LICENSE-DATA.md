@@ -47,6 +47,19 @@ name beside a colour from elsewhere, disagreeing on the hex in 72 of 94 rows,
 and the colour is the whole of what gets published. Lab is recomputed from the
 upstream RGB with the same conversion the rest of the catalogue uses.
 
+**642 colours come from the manufacturers instead.** For 427 AK Interactive
+3rd Gen acrylics (Standard, Intense, Pastel, AFV, Air, Figures, Color Punch)
+and 215 Vallejo paints (Game Color, Game Air, Squidmar, Hobby Paint, Premium
+Airbrush, Surface Primer, Weathering FX, Wash FX and a few more), the hex is the
+flat colour field the manufacturer prints behind the bottle on its own product
+image: the background panel on ak-interactive.com and the diagonal band on
+vallejocolors.com. Only fields that are a single flat colour were used;
+gradients, photos, clear and metallic paints kept the upstream value. On 557
+Vallejo paints whose stored colour was already the manufacturer's, the same
+band reproduces it within ΔE 1. Name, code and range still come from
+the upstream file; a colour value is a fact about the paint, not part of the
+image it was read from.
+
 Also absent: harvested retailer barcodes and prices, and the RAL and Pantone
 colour standards, which are reference systems rather than paints.
 
